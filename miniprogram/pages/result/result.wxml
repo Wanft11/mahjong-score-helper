@@ -1,0 +1,14 @@
+<view class="page">
+  <view class="title">本场结算</view>
+
+  <view class="card">
+    <view class="player" wx:for="{{players}}" wx:key="name">
+      <text>{{item.name}}</text>
+      <text>{{item.score}}</text>
+    </view>
+  </view>
+
+  <button class="back-btn" bindtap="backHome">
+    返回首页
+  </button>
+</view>

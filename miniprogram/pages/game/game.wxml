@@ -1,0 +1,81 @@
+<view class="page">
+  <view class="header">
+    <view class="title">🀄 牌局记账</view>
+
+    <view class="room-id">
+      房间号：{{roomCode}}
+    </view>
+  </view>
+
+  <view class="copy-wrapper">
+    <button
+      class="copy-btn"
+      bindtap="copyRoomCode"
+    >
+      复制房间号
+    </button>
+  </view>
+
+  <view class="score-board">
+    <view class="label">成员记分板</view>
+
+    <view
+      class="player"
+      wx:for="{{players}}"
+      wx:key="memberId"
+    >
+      <text>{{item.name || '未命名玩家'}}</text>
+      <text>{{item.score || 0}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="label">本局支出</view>
+
+    <view
+      class="pay-row"
+      wx:for="{{players}}"
+      wx:key="memberId"
+      wx:if="{{item.memberId !== myMemberId}}"
+    >
+      <text class="pay-name">{{item.name || '未命名玩家'}}</text>
+
+      <input
+        class="pay-input"
+        type="number"
+        placeholder="金额"
+        value="{{payAmounts[item.memberId] || ''}}"
+        data-member-id="{{item.memberId}}"
+        bindinput="onPayAmountInput"
+      />
+    </view>
+  </view>
+
+  <button
+    class="record-btn"
+    bindtap="recordPayment"
+  >
+    记录支出
+  </button>
+
+  <button
+    class="history-btn"
+    bindtap="goHistory"
+  >
+    查看流水
+  </button>
+
+  <button
+    class="undo-btn"
+    bindtap="undoLastRecord"
+  >
+    撤销上一笔
+  </button>
+
+  <button
+    class="settle-btn"
+    bindtap="goResult"
+  >
+    结束并结算
+  </button>
+</view>

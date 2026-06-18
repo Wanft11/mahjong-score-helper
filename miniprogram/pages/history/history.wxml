@@ -1,0 +1,25 @@
+<view class="page">
+  <view class="title">本局流水</view>
+
+  <view
+    class="record-card"
+    wx:for="{{records}}"
+    wx:key="_id"
+  >
+    <view class="record-header">
+      {{item.payerName}}
+    </view>
+
+    <view
+      class="record-item"
+      wx:for="{{item.payments}}"
+      wx:key="receiverMemberId"
+    >
+      向 {{item.receiverName}} 支付 ¥{{item.amount}}
+    </view>
+
+    <view class="record-time">
+      {{item.timeText}}
+    </view>
+  </view>
+</view>

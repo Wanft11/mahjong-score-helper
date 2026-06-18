@@ -1,0 +1,23 @@
+<view class="container">
+  <view class="title">
+    🀄 聚会记分搭子
+  </view>
+
+  <view class="subtitle">
+    麻将记账助手
+  </view>
+
+  <button
+    class="create-btn"
+    bindtap="goCreate"
+  >
+    新建牌局
+  </button>
+
+  <button
+  class="join-btn"
+  bindtap="goJoin"
+  >
+    加入牌局
+  </button>
+</view>
